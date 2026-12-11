@@ -1,25 +1,30 @@
-import { navLinks } from "@/lib/data";
+import { navLinks, profile } from "@/lib/data";
 
-/** Barre de navigation fixe, fond flouté. */
+/** Barre de navigation flottante en verre : seule surface translucide de la page. */
 export default function Navbar() {
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-dashed border-neutral-800 bg-ink/70 backdrop-blur-md">
-      <nav aria-label="Navigation principale" className="mx-auto flex h-14 max-w-2xl items-center justify-between px-4 sm:px-6">
-        <a href="#accueil" className="font-mono text-sm text-neutral-100 hover:text-white">
-          gr<span className="text-accent">.dev</span>
+    <header className="fixed inset-x-0 top-3 z-40 px-3">
+      <nav
+        aria-label="Navigation principale"
+        className="nav-glass mx-auto flex max-w-[1024px] items-center justify-between gap-2 rounded-full py-1 pr-1.5 pl-4"
+      >
+        <a href="#accueil" className="flex min-h-11 items-center text-[0.9375rem] font-semibold tracking-tight">
+          {profile.name}
         </a>
-        <ul className="flex items-center gap-1 font-mono text-xs sm:gap-2 sm:text-sm">
-          {navLinks.map((link) => (
-            <li key={link.id}>
-              <a
-                href={`#${link.id}`}
-                className="rounded-md px-2 py-1.5 text-neutral-400 transition-[color,background-color,transform] duration-150 hover:bg-neutral-900 hover:text-neutral-100 active:scale-[0.97]"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div className="flex items-center gap-1">
+          <ul className="hidden items-center sm:flex">
+            {navLinks.map((link) => (
+              <li key={link.id}>
+                <a href={`#${link.id}`} className="nav-link">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a href="#contact" className="btn-apple btn-prominent btn-small ml-1">
+            Me contacter
+          </a>
+        </div>
       </nav>
     </header>
   );

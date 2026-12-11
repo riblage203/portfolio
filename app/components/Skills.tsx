@@ -1,49 +1,37 @@
-import { skills, type Skill } from "@/lib/data";
-import SectionTitle from "./SectionTitle";
+import type { CSSProperties } from "react";
+import { skills } from "@/lib/data";
+import SectionHeader from "./SectionHeader";
 
-function SkillChip({ skill }: { skill: Skill }) {
-  return (
-    <li className="flex shrink-0 items-center gap-2 rounded-lg border border-dashed border-neutral-800 px-3 py-2 font-mono text-xs text-neutral-300">
-      {/* Logo Simple Icons via CDN (pas de dépendance npm) */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={`https://cdn.simpleicons.org/${skill.icon}/d4d4d4`}
-        alt=""
-        width={16}
-        height={16}
-        loading="lazy"
-        decoding="async"
-        className="h-4 w-4"
-      />
-      {skill.name}
-    </li>
-  );
-}
-
-/** Deux lignes de compétences qui défilent en boucle en sens opposés. */
+/** Compétences : grille de pastilles avec logo, en couleur du texte (clair ou sombre). */
 export default function Skills() {
+  const all = skills.flat();
   return (
-    <section id="competences" aria-labelledby="competences-title" className="section">
-      <SectionTitle id="competences-title">Compétences</SectionTitle>
-      <div data-reveal className="mt-6 space-y-3">
-        {skills.map((row, i) => (
-          <div key={i} className="marquee">
-            <div className={`marquee-track ${i % 2 === 1 ? "marquee-reverse" : ""}`}>
-              {/* La liste est dupliquée pour une boucle sans couture ; la copie est masquée aux lecteurs d'écran. */}
-              <ul className="flex shrink-0 gap-3 pr-3">
-                {row.map((skill) => (
-                  <SkillChip key={skill.name} skill={skill} />
-                ))}
-              </ul>
-              <ul className="flex shrink-0 gap-3 pr-3" aria-hidden="true">
-                {row.map((skill) => (
-                  <SkillChip key={skill.name} skill={skill} />
-                ))}
-              </ul>
-            </div>
-          </div>
+    <section id="competences" aria-labelledby="competences-title" className="section-apple container-apple">
+      <SectionHeader id="competences-title" eyebrow="Compétences">
+        Mes outils au quotidien.
+      </SectionHeader>
+      <ul data-reveal className="reveal-stagger grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-7">
+        {all.map((skill, i) => (
+          <li
+            key={skill.name}
+            className="tile flex flex-col items-center gap-3 rounded-[var(--radius-lg)] px-2 py-6"
+            style={{ "--i": i } as CSSProperties}
+          >
+            {/* Logo Simple Icons via CDN : 2e couleur utilisée en mode sombre */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={`https://cdn.simpleicons.org/${skill.icon}/1d1d1f/f5f5f7`}
+              alt=""
+              width={32}
+              height={32}
+              loading="lazy"
+              decoding="async"
+              className="h-8 w-8"
+            />
+            <span className="footnote font-medium">{skill.name}</span>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

@@ -1,19 +1,22 @@
 import { profile } from "@/lib/data";
 import CopyEmail from "./CopyEmail";
-import SectionTitle from "./SectionTitle";
+import Typing from "./Typing";
 
-/** Contact : un seul moyen, l'e-mail. */
+/** Contact : grand titre centré, l'adresse et deux actions. */
 export default function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="section">
-      <SectionTitle id="contact-title">Contact</SectionTitle>
-      <div data-reveal className="card mt-6 flex flex-col items-center gap-5 p-8 text-center">
-        <p className="text-neutral-400">
-          Un projet, une opportunité ou une question ? Écris-moi :
+    <section id="contact" aria-labelledby="contact-title" className="section-apple container-apple">
+      <div data-reveal className="tile px-6 py-16 text-center sm:px-12 sm:py-24">
+        <p className="eyebrow">Contact</p>
+        <h2 id="contact-title" className="headline-xl mt-2">
+          <Typing text="Parlons-en." start={150} />
+        </h2>
+        <p className="title-3 text-2 mx-auto mt-5 max-w-xl font-normal">
+          Un projet, une opportunité ou une question ? Écris-moi.
         </p>
-        <p className="font-mono text-base text-neutral-100 sm:text-lg">{profile.email}</p>
-        <div className="flex flex-wrap justify-center gap-2">
-          <a href={`mailto:${profile.email}`} className="btn btn-primary">
+        <p className="mt-8 text-[1.25rem] font-semibold tracking-tight break-all">{profile.email}</p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <a href={`mailto:${profile.email}`} className="btn-apple btn-prominent">
             Envoyer un e-mail
           </a>
           <CopyEmail email={profile.email} />

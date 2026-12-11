@@ -1,15 +1,9 @@
 import { Suspense } from "react";
 import { getContributions, type ContributionDay } from "../lib/contributions";
 import { github } from "@/lib/data";
-import SectionTitle from "./SectionTitle";
+import SectionHeader from "./SectionHeader";
 
-const LEVEL_CLASSES = [
-  "bg-neutral-800/80",
-  "bg-green-900",
-  "bg-green-700",
-  "bg-green-500",
-  "bg-green-400",
-];
+const LEVEL_CLASSES = ["gh-0", "gh-1", "gh-2", "gh-3", "gh-4"];
 
 const dayFormatter = new Intl.DateTimeFormat("fr-FR", {
   day: "numeric",
@@ -65,15 +59,15 @@ async function Graph() {
 
   if (!data) {
     return (
-      <div className="card flex flex-col items-center gap-2 p-8 text-center">
-        <p className="text-sm text-neutral-400">Le graphe des contributions est momentanément indisponible.</p>
+      <div className="tile flex flex-col items-center gap-2 p-8 text-center">
+        <p className="subhead text-2">Le graphe des contributions est momentanément indisponible.</p>
         <a
           href={`https://github.com/${github.login}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-mono text-xs text-neutral-500 hover:text-neutral-200"
+          className="link-apple"
         >
-          Voir le profil GitHub ↗
+          Voir le profil GitHub <span aria-hidden="true" data-arrow="out">↗</span>
         </a>
       </div>
     );
@@ -84,10 +78,14 @@ async function Graph() {
   const columns = { gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))` };
 
   return (
-    <div className="card p-4 sm:p-5">
+    <div className="tile p-6 sm:p-8">
+      <p className="mb-6">
+        <span className="title-2">{plural(data.total)}</span>{" "}
+        <span className="text-2">sur les 12 derniers mois.</span>
+      </p>
       <div
         aria-hidden="true"
-        className="mb-2 grid gap-[3px] font-mono text-[10px] text-neutral-500"
+        className="text-2 mb-2 grid gap-[3px] text-[11px]"
         style={columns}
       >
         {labels.map((l) => (
@@ -118,10 +116,7 @@ async function Graph() {
           </div>
         ))}
       </div>
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-neutral-500">
-        <p>
-          <span className="text-neutral-200">{plural(data.total)}</span> cette année
-        </p>
+      <div className="footnote text-2 mt-5 flex justify-end">
         <div aria-hidden="true" className="flex items-center gap-1.5">
           <span>moins</span>
           {LEVEL_CLASSES.map((c) => (
@@ -137,12 +132,14 @@ async function Graph() {
 /** Activité GitHub des 12 derniers mois (données récupérées côté serveur, revalidées toutes les heures). */
 export default function GithubActivity() {
   return (
-    <section id="activite" aria-labelledby="activite-title" className="section">
-      <SectionTitle id="activite-title">Activité GitHub</SectionTitle>
-      <div data-reveal className="mt-6">
+    <section id="activite" aria-labelledby="activite-title" className="section-apple container-apple">
+      <SectionHeader id="activite-title" eyebrow="Activité GitHub">
+        Une année de code.
+      </SectionHeader>
+      <div data-reveal>
         <Suspense
           fallback={
-            <div className="card h-40 animate-pulse p-5" aria-label="Chargement du graphe des contributions" />
+            <div className="tile h-52 animate-pulse" aria-label="Chargement du graphe des contributions" />
           }
         >
           <Graph />

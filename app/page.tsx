@@ -1,35 +1,32 @@
+import About from "./components/About";
 import Contact from "./components/Contact";
-import ExperienceTimeline from "./components/ExperienceTimeline";
+import Experience from "./components/Experience";
 import Footer from "./components/Footer";
 import GithubActivity from "./components/GithubActivity";
-import Intro from "./components/Intro";
+import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
-import Profile from "./components/Profile";
 import Projects from "./components/Projects";
 import RevealObserver from "./components/RevealObserver";
-import SectionPill from "./components/SectionPill";
 import Skills from "./components/Skills";
 
 export default function Home() {
   return (
-    <>
-      <Intro />
+    <div className="apple">
       <a href="#contenu" className="skip-link">
         Aller au contenu
       </a>
-      <div aria-hidden="true" className="hero-glow" />
       <Navbar />
-      <main id="contenu" className="relative mx-auto max-w-2xl px-4 sm:px-6">
-        <Profile />
-        <Skills />
-        <ExperienceTimeline />
-        <GithubActivity />
+      <main id="contenu">
+        <Hero />
+        <About />
         <Projects />
+        <Skills />
+        <Experience />
+        <GithubActivity />
         <Contact />
       </main>
       <Footer />
-      <SectionPill />
       <RevealObserver />
-    </>
+    </div>
   );
 }

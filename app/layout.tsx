@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const sans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
+// Police à chasse fixe, utilisée par la page « en construction ».
+// Le portfolio utilise la police du système (San Francisco sur Apple).
 const mono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
@@ -38,13 +35,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="fr"
-      className={`${sans.variable} ${mono.variable} h-full antialiased`}
+      className={`${mono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: jsFlag }} />
       </head>
-      <body className="min-h-full bg-ink font-sans text-neutral-100">{children}</body>
+      <body className="min-h-full">{children}</body>
     </html>
   );
 }

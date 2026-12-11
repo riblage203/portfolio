@@ -8,8 +8,6 @@ export const profile = {
   handle: "riblage203",
   /** Chemin d'une photo dans /public (ex. "/photo.jpg"). Vide : un monogramme est affiché. */
   avatar: "",
-  location: "Lille, France",
-  timeZone: "Europe/Paris",
   email: "gabrielrouxel@orange.fr",
   role: "Développeur web",
   tagline:
@@ -59,6 +57,8 @@ export const skills: Skill[][] = [
 ];
 
 export type Experience = {
+  /** « travail » : stage ou emploi ; « formation » : école. Choisit l'icône. */
+  kind: "travail" | "formation";
   organization: string;
   role: string;
   start: string;
@@ -69,6 +69,7 @@ export type Experience = {
 
 export const experiences: Experience[] = [
   {
+    kind: "travail",
     organization: "La Redoute",
     role: "Stagiaire — équipe Testing Platform",
     start: "mai 2026",
@@ -81,6 +82,7 @@ export const experiences: Experience[] = [
     ],
   },
   {
+    kind: "formation",
     organization: "Lycée Saint-Rémi",
     role: "BTS SIO option SLAM",
     start: "2025",
@@ -159,20 +161,10 @@ export const projects: Project[] = [
   },
 ];
 
-/** Sections de la page, dans l'ordre (id d'ancre + libellé de la pastille). */
-export const sections = [
-  { id: "accueil", label: "Accueil" },
-  { id: "competences", label: "Compétences" },
-  { id: "experience", label: "Expérience" },
-  { id: "activite", label: "Activité" },
-  { id: "projets", label: "Projets" },
-  { id: "contact", label: "Contact" },
-] as const;
-
-/** Liens de la barre de navigation. */
+/** Liens de la barre de navigation (id d'ancre + libellé). */
 export const navLinks = [
-  { id: "accueil", label: "Accueil" },
+  { id: "apropos", label: "À propos" },
   { id: "projets", label: "Projets" },
-  { id: "experience", label: "Expérience" },
+  { id: "parcours", label: "Parcours" },
   { id: "contact", label: "Contact" },
 ] as const;
