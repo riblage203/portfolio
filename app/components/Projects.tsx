@@ -62,28 +62,31 @@ function ProjectLink({ href, label, title }: { href: string; label: string; titl
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
-    <article data-reveal className="card card-hover flex flex-col overflow-hidden">
-      <div className="relative aspect-[16/9] w-full shrink-0 border-b border-dashed border-neutral-800 bg-neutral-950">
-        <Cover project={project} index={index} />
-      </div>
-      <div className="flex flex-1 flex-col gap-3 p-4">
-        <h4 className="font-medium text-neutral-100">{project.title}</h4>
-        <p className="text-sm leading-relaxed text-neutral-400">{project.description}</p>
-        <ul className="mt-auto flex flex-wrap gap-1.5 pt-1" aria-label="Technologies">
-          {project.tech.map((t) => (
-            <li key={t} className="badge">
-              {t}
-            </li>
-          ))}
-        </ul>
-        {(project.live || project.github) && (
-          <div className="flex flex-wrap gap-2 pt-1">
-            {project.live && <ProjectLink href={project.live} label="Live" title={project.title} />}
-            {project.github && <ProjectLink href={project.github} label="GitHub" title={project.title} />}
-          </div>
-        )}
-      </div>
-    </article>
+    // data-reveal sur un conteneur à part : sa transition lente écraserait celle du survol de la carte
+    <div data-reveal className="flex">
+      <article className="card card-hover flex flex-1 flex-col overflow-hidden">
+        <div className="relative aspect-[16/9] w-full shrink-0 border-b border-dashed border-neutral-800 bg-neutral-950">
+          <Cover project={project} index={index} />
+        </div>
+        <div className="flex flex-1 flex-col gap-3 p-4">
+          <h4 className="font-medium text-neutral-100">{project.title}</h4>
+          <p className="text-sm leading-relaxed text-neutral-400">{project.description}</p>
+          <ul className="mt-auto flex flex-wrap gap-1.5 pt-1" aria-label="Technologies">
+            {project.tech.map((t) => (
+              <li key={t} className="badge">
+                {t}
+              </li>
+            ))}
+          </ul>
+          {(project.live || project.github) && (
+            <div className="flex flex-wrap gap-2 pt-1">
+              {project.live && <ProjectLink href={project.live} label="Live" title={project.title} />}
+              {project.github && <ProjectLink href={project.github} label="GitHub" title={project.title} />}
+            </div>
+          )}
+        </div>
+      </article>
+    </div>
   );
 }
 
@@ -102,7 +105,7 @@ export default function Projects() {
               {group.label}
               <span className="text-neutral-700">({items.length})</span>
             </h3>
-            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <div className="reveal-stagger mt-4 grid gap-4 sm:grid-cols-2">
               {items.map((project) => (
                 <ProjectCard key={project.title} project={project} index={projects.indexOf(project)} />
               ))}

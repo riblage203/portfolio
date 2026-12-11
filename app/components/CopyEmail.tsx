@@ -33,7 +33,12 @@ export default function CopyEmail({ email }: { email: string }) {
 
   return (
     <button type="button" onClick={copy} className="btn">
-      <span aria-live="polite">{copied ? "Copié ✓" : "Copier l'adresse"}</span>
+      <span aria-live="polite">
+        {/* La clé recrée le span à chaque changement, ce qui rejoue le fondu */}
+        <span key={copied ? "copied" : "idle"} className="text-swap">
+          {copied ? "Copié ✓" : "Copier l'adresse"}
+        </span>
+      </span>
     </button>
   );
 }

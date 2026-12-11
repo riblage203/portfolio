@@ -41,7 +41,7 @@ export default function TimelineItem({ item }: { item: Experience }) {
           <svg
             aria-hidden="true"
             viewBox="0 0 16 16"
-            className={`mt-1 h-4 w-4 shrink-0 text-neutral-500 transition-transform duration-300 ${open ? "rotate-180" : ""}`}
+            className={`mt-1 h-4 w-4 shrink-0 text-neutral-500 transition-transform duration-250 ease-[var(--ease-out)] ${open ? "rotate-180 text-accent" : ""}`}
           >
             <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>

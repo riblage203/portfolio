@@ -13,7 +13,7 @@ export default function Navbar() {
             <li key={link.id}>
               <a
                 href={`#${link.id}`}
-                className="rounded-md px-2 py-1.5 text-neutral-400 transition-colors hover:bg-neutral-900 hover:text-neutral-100"
+                className="rounded-md px-2 py-1.5 text-neutral-400 transition-[color,background-color,transform] duration-150 hover:bg-neutral-900 hover:text-neutral-100 active:scale-[0.97]"
               >
                 {link.label}
               </a>
