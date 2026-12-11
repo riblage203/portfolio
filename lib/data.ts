@@ -102,11 +102,12 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: "Sparkey",
-    description: "Visualiseur MIDI pour piano : les notes jouées s'affichent en temps réel.",
-    tech: ["TypeScript", "Web MIDI", "Canvas"],
+    title: "Sparkeys",
+    description:
+      "Visualiseur MIDI natif pour piano : notes lumineuses qui tombent, particules et mode MIDI en direct.",
+    tech: ["Rust", "wgpu", "WGSL"],
     featured: true,
-    github: "https://github.com/riblage203",
+    github: "https://github.com/riblage203/sparkeys",
   },
   {
     title: "Stage Tracker",
@@ -114,6 +115,30 @@ export const projects: Project[] = [
       "Suivi de candidatures de stage : vues kanban et tableau, statistiques et notifications Telegram.",
     tech: ["Next.js", "PostgreSQL", "Telegram API"],
     github: "https://github.com/riblage203",
+  },
+  {
+    title: "Gestion de Séjours",
+    description:
+      "Application de gestion des séjours hospitaliers : patients, lits, chambres et services, avec authentification et accès par rôle (admin, administratif, infirmier).",
+    tech: ["Symfony", "Doctrine", "MariaDB", "Twig"],
+  },
+  {
+    title: "Réservation de véhicules",
+    description:
+      "Application de réservation de véhicules pour un hôpital : demandes, validation par un gestionnaire, mots de passe PBKDF2, scripts de sauvegarde et documentation complète.",
+    tech: ["Java 17", "JDBC", "PostgreSQL", "Maven"],
+  },
+  {
+    title: "Bibliothèque",
+    description:
+      "Projet d'équipe en MVC : catalogue avec recherche multicritère, emprunts, statistiques et conformité RGPD (droit à l'oubli, chiffrement des données).",
+    tech: ["PHP", "PDO", "MySQL", "MVC"],
+  },
+  {
+    title: "OmarchIos",
+    description:
+      "Plugin pour la barre Omarchy (Linux) qui affiche la batterie, le stockage et les infos d'un iPhone branché. En cours de développement.",
+    tech: ["Bash", "libimobiledevice", "QML"],
   },
   {
     title: "Odin's Eye",
