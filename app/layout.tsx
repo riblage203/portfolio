@@ -14,7 +14,7 @@ const mono = Geist_Mono({
 
 const title = "Gabriel Rouxel — Développeur web";
 const description =
-  "Portfolio de Gabriel Rouxel, étudiant en BTS SIO SLAM à Roubaix, à la recherche d'une alternance en développement web.";
+  "Portfolio de Gabriel Rouxel, étudiant en BTS SIO SLAM à Roubaix, passionné de développement web.";
 
 export const metadata: Metadata = {
   title,

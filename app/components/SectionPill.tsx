@@ -63,7 +63,7 @@ export default function SectionPill() {
             cy="9"
             r={RADIUS}
             fill="none"
-            stroke="#e5e5e5"
+            stroke="#4ade80"
             strokeWidth="2"
             strokeLinecap="round"
             strokeDasharray={CIRCUMFERENCE}

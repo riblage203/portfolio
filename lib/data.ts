@@ -6,14 +6,18 @@
 export const profile = {
   name: "Gabriel Rouxel",
   handle: "riblage203",
-  avatar: "/avatar.png",
+  /** Chemin d'une photo dans /public (ex. "/photo.jpg"). Vide : un monogramme est affiché. */
+  avatar: "",
   location: "Lille, France",
   timeZone: "Europe/Paris",
   email: "gabrielrouxel@orange.fr",
+  role: "Développeur web",
+  tagline:
+    "J'aime construire des applications utiles, du back-end Symfony ou Java jusqu'à des projets perso en Rust.",
   bullets: [
     "Étudiant en **BTS SIO SLAM** à Roubaix",
-    "À la recherche d'une **alternance** en développement web",
     "Passionné de **dev web**, de **cybersécurité** et de projets perso",
+    "En dehors du code, je joue du **piano** : c'est de là qu'est né Sparkeys",
   ],
   links: [
     { label: "GitHub", href: "https://github.com/riblage203" },
@@ -93,7 +97,8 @@ export type Project = {
   title: string;
   description: string;
   tech: string[];
-  featured?: boolean;
+  /** « perso » : projet personnel ; « scolaire » : projet du BTS. */
+  category: "perso" | "scolaire";
   /** Chemin d'une image dans /public. Sans image, un visuel de remplacement est affiché. */
   image?: string;
   live?: string;
@@ -106,7 +111,7 @@ export const projects: Project[] = [
     description:
       "Visualiseur MIDI natif pour piano : notes lumineuses qui tombent, particules et mode MIDI en direct.",
     tech: ["Rust", "wgpu", "WGSL"],
-    featured: true,
+    category: "perso",
     github: "https://github.com/riblage203/sparkeys",
   },
   {
@@ -114,6 +119,7 @@ export const projects: Project[] = [
     description:
       "Suivi de candidatures de stage : vues kanban et tableau, statistiques et notifications Telegram.",
     tech: ["Next.js", "PostgreSQL", "Telegram API"],
+    category: "perso",
     github: "https://github.com/riblage203",
   },
   {
@@ -121,29 +127,34 @@ export const projects: Project[] = [
     description:
       "Application de gestion des séjours hospitaliers : patients, lits, chambres et services, avec authentification et accès par rôle (admin, administratif, infirmier).",
     tech: ["Symfony", "Doctrine", "MariaDB", "Twig"],
+    category: "scolaire",
   },
   {
     title: "Réservation de véhicules",
     description:
       "Application de réservation de véhicules pour un hôpital : demandes, validation par un gestionnaire, mots de passe PBKDF2, scripts de sauvegarde et documentation complète.",
     tech: ["Java 17", "JDBC", "PostgreSQL", "Maven"],
+    category: "scolaire",
   },
   {
     title: "Bibliothèque",
     description:
       "Projet d'équipe en MVC : catalogue avec recherche multicritère, emprunts, statistiques et conformité RGPD (droit à l'oubli, chiffrement des données).",
     tech: ["PHP", "PDO", "MySQL", "MVC"],
+    category: "scolaire",
   },
   {
     title: "OmarchIos",
     description:
       "Plugin pour la barre Omarchy (Linux) qui affiche la batterie, le stockage et les infos d'un iPhone branché. En cours de développement.",
     tech: ["Bash", "libimobiledevice", "QML"],
+    category: "perso",
   },
   {
     title: "Odin's Eye",
     description: "Jeu de machine à sous sur le thème de la mythologie nordique.",
     tech: ["Svelte", "PixiJS"],
+    category: "perso",
     github: "https://github.com/riblage203",
   },
 ];

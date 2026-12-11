@@ -9,7 +9,7 @@ export default function Contact() {
       <SectionTitle id="contact-title">Contact</SectionTitle>
       <div data-reveal className="card mt-6 flex flex-col items-center gap-5 p-8 text-center">
         <p className="text-neutral-400">
-          Une alternance, un projet ou une question ? Écris-moi :
+          Un projet, une opportunité ou une question ? Écris-moi :
         </p>
         <p className="font-mono text-base text-neutral-100 sm:text-lg">{profile.email}</p>
         <div className="flex flex-wrap justify-center gap-2">

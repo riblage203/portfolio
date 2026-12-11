@@ -17,8 +17,9 @@ export default function Home() {
       <a href="#contenu" className="skip-link">
         Aller au contenu
       </a>
+      <div aria-hidden="true" className="hero-glow" />
       <Navbar />
-      <main id="contenu" className="mx-auto max-w-2xl px-4 sm:px-6">
+      <main id="contenu" className="relative mx-auto max-w-2xl px-4 sm:px-6">
         <Profile />
         <Skills />
         <ExperienceTimeline />
